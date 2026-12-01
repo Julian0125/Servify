@@ -1,138 +1,247 @@
-# Servify - Marketplace de Servicios Profesionales
+# Servify — Plataforma de Servicios Profesionales
 
-Plataforma que conecta profesionales independientes verificados con hogares que necesitan servicios confiables en Bucaramanga y su area metropolitana.
+Servify es una plataforma web que conecta a usuarios con profesionales independientes que ofrecen diferentes servicios en Bucaramanga y su área metropolitana. Su objetivo es facilitar la búsqueda de servicios confiables mediante perfiles profesionales, categorías, ubicación y valoraciones.
 
-## Estructura del Proyecto (Monorepo)
+La plataforma cuenta con un modelo de negocio basado en suscripciones para profesionales, mientras que los usuarios pueden buscar y consultar servicios gratuitamente.
 
-```
-servify/
-├── backend/          # Spring Boot API (Java 17)
+**[Ver aplicación](https://servify.vercel.app)**
+
+---
+
+## Características principales
+
+### Para clientes
+
+- Búsqueda de profesionales por categoría y ubicación.
+- Consulta de perfiles profesionales y sus servicios.
+- Visualización de valoraciones y reseñas.
+- Filtros para facilitar la búsqueda de servicios.
+- Acceso gratuito a la plataforma.
+
+### Para profesionales
+
+- Creación y personalización de perfiles profesionales.
+- Exhibición de fotografías de trabajos realizados.
+- Mayor visibilidad mediante planes de suscripción.
+- Herramientas para fortalecer su presencia en la plataforma.
+
+### Planes de suscripción
+
+| Plan | Precio mensual | Características |
+|---|---:|---|
+| Básico | $35.000 COP | Perfil profesional y hasta 5 fotografías. |
+| Premium | $62.000 COP | Hasta 20 fotografías, estadísticas, distintivo y prioridad en búsquedas. |
+
+Los clientes pueden utilizar las funcionalidades de búsqueda sin necesidad de adquirir una suscripción.
+
+---
+
+## Tecnologías utilizadas
+
+### Frontend
+
+- **React 18:** construcción de interfaces de usuario.
+- **TypeScript:** tipado estático y organización del código.
+- **Vite:** entorno de desarrollo y compilación.
+- **Tailwind CSS:** diseño y estilos de la interfaz.
+- **Lucide React:** biblioteca de iconos.
+
+### Backend
+
+- **Java 17:** lenguaje de programación.
+- **Spring Boot 3.2:** desarrollo de servicios backend.
+- **Spring Web:** construcción de servicios REST.
+- **Lombok:** reducción de código repetitivo.
+- **Maven:** gestión de dependencias y construcción del proyecto.
+
+---
+
+## Arquitectura del proyecto
+
+El proyecto utiliza una arquitectura cliente-servidor, en la que el frontend consume los servicios REST proporcionados por el backend.
+
+```text
+Servify/
+│
+├── backend/
 │   ├── src/
 │   │   └── main/
 │   │       ├── java/com/servify/
-│   │       │   ├── config/         # Configuracion CORS
-│   │       │   ├── controller/     # REST Controllers
-│   │       │   ├── model/          # Entidades/DTOs
-│   │       │   └── service/        # Logica de negocio
+│   │       │   ├── config/
+│   │       │   ├── controller/
+│   │       │   ├── model/
+│   │       │   └── service/
+│   │       │
 │   │       └── resources/
 │   │           └── application.properties
+│   │
 │   └── pom.xml
 │
-└── frontend/         # React + Vite + TypeScript
+└── frontend/
     ├── src/
     │   ├── components/
-    │   │   ├── layout/     # Header, Footer
-    │   │   └── sections/   # Hero, Categories, Professionals, etc.
-    │   ├── services/       # API client
-    │   ├── types/          # TypeScript interfaces
+    │   │   ├── layout/
+    │   │   └── sections/
+    │   │
+    │   ├── services/
+    │   ├── types/
     │   ├── App.tsx
     │   └── main.tsx
+    │
     ├── package.json
     └── vite.config.ts
 ```
 
-## Requisitos
+### Organización del backend
 
-### Backend
-- Java 17+
-- Maven 3.8+
+- `config/`: configuración de la aplicación, incluyendo CORS.
+- `controller/`: controladores encargados de recibir las solicitudes HTTP.
+- `model/`: modelos y objetos utilizados para representar la información.
+- `service/`: lógica de negocio de la aplicación.
 
-### Frontend
-- Node.js 18+
-- pnpm (o npm/yarn)
+### Organización del frontend
 
-## Ejecucion
+- `components/layout/`: componentes generales de la interfaz, como encabezado y pie de página.
+- `components/sections/`: secciones principales de la aplicación.
+- `services/`: servicios encargados de la comunicación con el backend.
+- `types/`: interfaces y definiciones de tipos de TypeScript.
 
-### 1. Backend (Spring Boot)
+---
+
+## Requisitos previos
+
+Para ejecutar el proyecto localmente se necesita:
+
+| Herramienta | Versión |
+|---|---|
+| Java JDK | 17 o superior |
+| Maven | 3.8 o superior |
+| Node.js | 18 o superior |
+| pnpm | Gestor de paquetes |
+
+---
+
+## Instalación y ejecución
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/Julian0125/Servify.git
+
+cd Servify
+```
+
+### 2. Ejecutar el backend
+
+Ingresar a la carpeta del backend:
 
 ```bash
 cd backend
+```
 
-# Con Maven Wrapper (recomendado)
+Ejecutar con Maven Wrapper:
+
+```bash
 ./mvnw spring-boot:run
+```
 
-# O con Maven instalado
+En Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+También se puede ejecutar utilizando Maven instalado:
+
+```bash
 mvn spring-boot:run
 ```
 
-El servidor estara disponible en: `http://localhost:8080`
+El servidor estará disponible en:
 
-### 2. Frontend (React + Vite)
+```text
+http://localhost:8080
+```
+
+### 3. Ejecutar el frontend
+
+Abrir otra terminal desde la carpeta raíz del proyecto:
 
 ```bash
 cd frontend
+```
 
-# Instalar dependencias
+Instalar las dependencias:
+
+```bash
 pnpm install
+```
 
-# Ejecutar en desarrollo
+Iniciar el servidor de desarrollo:
+
+```bash
 pnpm dev
 ```
 
-La aplicacion estara disponible en: `http://localhost:5173`
+La aplicación estará disponible en:
 
-## API Endpoints
+```text
+http://localhost:5173
+```
 
-| Metodo | Endpoint | Descripcion |
-|--------|----------|-------------|
-| GET | `/api/professionals` | Lista todos los profesionales |
-| GET | `/api/professionals?query=&location=&categoryId=` | Busqueda con filtros |
-| GET | `/api/professionals/{id}` | Detalle de un profesional |
-| GET | `/api/professionals/featured` | Profesionales destacados (premium) |
-| GET | `/api/professionals/category/{categoryId}` | Por categoria |
-| GET | `/api/categories` | Lista de categorias |
-| GET | `/api/subscriptions` | Planes de suscripcion |
-| GET | `/api/testimonials` | Testimonios |
-| GET | `/api/business/metrics` | Metricas del modelo de negocio |
+---
 
-## Caracteristicas
+## API REST
 
-### Para Clientes (Gratis)
-- Buscar profesionales por categoria y ubicacion
-- Ver perfiles verificados con resenas
-- Contactar directamente a los profesionales
-- Filtrar por cercania
+El backend proporciona endpoints para consultar la información utilizada por la plataforma.
 
-### Para Profesionales (Suscripcion)
-- **Plan Basico** ($35,000/mes): Perfil verificado, 5 fotos, posicionamiento estandar
-- **Plan Premium** ($62,500/mes): Mayor visibilidad, aparece primero en busquedas
-- **Plan Empresarial** ($150,000/mes): Multiples perfiles, dashboard, API
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/professionals` | Obtener profesionales. |
+| GET | `/api/professionals?query=&location=&categoryId=` | Buscar profesionales mediante filtros. |
+| GET | `/api/professionals/{id}` | Consultar el detalle de un profesional. |
+| GET | `/api/professionals/featured` | Obtener profesionales destacados. |
+| GET | `/api/professionals/category/{categoryId}` | Consultar profesionales por categoría. |
+| GET | `/api/categories` | Obtener categorías de servicios. |
+| GET | `/api/subscriptions` | Consultar planes de suscripción. |
+| GET | `/api/testimonials` | Obtener testimonios. |
+| GET | `/api/business/metrics` | Consultar métricas del modelo de negocio. |
 
-### Seccion Modelo de Negocio
-- Propuesta de valor
-- Analisis de mercado (TAM/SAM/SOM)
-- Fuentes de ingresos
-- Proyecciones financieras
-- Plan de inversiones
-- Analisis de riesgos
+---
 
-## Modo Demo
+## Modo de demostración
 
-Si el backend no esta corriendo, el frontend automaticamente usa datos de demostracion (mock data) y muestra un indicador "Modo Demo" en la esquina inferior derecha.
+La aplicación cuenta con un modo de demostración que permite visualizar la interfaz cuando el backend no se encuentra disponible.
 
-## Para la Presentacion
+En este escenario, el frontend utiliza datos de prueba (*mock data*) y muestra un indicador de modo demo.
 
-1. Ejecutar el backend primero
-2. Ejecutar el frontend
-3. Abrir `http://localhost:5173` en el navegador
-4. La pagina tiene navegacion por secciones usando el header fijo
+Para probar la integración completa, se recomienda ejecutar primero el backend y posteriormente el frontend.
 
-## Tecnologias
+---
 
-### Backend
-- Spring Boot 3.2
-- Java 17
-- Lombok
-- Maven
+## Modelo de negocio
 
-### Frontend
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- Lucide React (iconos)
+Servify implementa un modelo de negocio basado en suscripciones para los profesionales que desean ofrecer sus servicios dentro de la plataforma.
 
-## Equipo
+Su propuesta contempla:
 
-Proyecto academico - Ingenieria de Software
-Universidad Industrial de Santander
+- Análisis del mercado y público objetivo.
+- Propuesta de valor para clientes y profesionales.
+- Planes de suscripción y fuentes de ingresos.
+- Estrategias de posicionamiento y visibilidad.
+- Proyecciones financieras.
+- Análisis de riesgos.
+
+---
+
+## Contexto académico
+
+Servify es un proyecto académico desarrollado en el marco de Ingeniería de Software de la **Universidad Industrial de Santander (UIS)**.
+
+El proyecto aplica conocimientos de ingeniería de software, desarrollo web, arquitectura cliente-servidor, programación backend y construcción de interfaces de usuario.
+
+---
+
+<p align="center">
+  Desarrollado como proyecto académico de Ingeniería de Software.
+</p>
